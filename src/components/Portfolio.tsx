@@ -45,7 +45,8 @@ export function Portfolio() {
                     <div className={`relief-emblem mb-8 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-white/15 bg-white/5 shadow-[inset_0_1px_0_#ffffff25,0_10px_25px_#02061740] ${iconColors[index % iconColors.length]}`}>
                       <Icon className="h-9 w-9" strokeWidth={1.75} aria-hidden />
                     </div>
-                    <h3 className="text-3xl font-semibold leading-[1.12] tracking-tight text-slate-50 lg:text-[2.5rem]">{mod.title}</h3>
+                    <p className={`mb-1 text-xs tracking-wide ${iconColors[index % iconColors.length]}`}>{mod.title}</p>
+                    <h2 className="text-3xl font-semibold leading-[1.12] tracking-tight text-slate-50 lg:text-[2.5rem]">{mod.id === 'bupt' ? '北邮篇章' : '职业探索'}</h2>
                   </div>
                   <ul
                     className="relief-inset flex flex-wrap gap-2 p-3"
