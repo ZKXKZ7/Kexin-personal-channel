@@ -261,3 +261,15 @@
   [data-chapter-index] .chapter-cover { padding: clamp(10px, 1.7svh, 17px); gap: 6px; }
   [data-chapter-index] .depth-stage { min-height: 12svh; }
 }
+
+@media (min-width: 701px) {
+  [data-home-screen] .home-hero-inner {
+    grid-template-columns: minmax(0, 540px) minmax(0, max-content);
+    justify-content: center;
+    column-gap: clamp(22px, 3vw, 44px);
+  }
+  [data-home-screen] .home-photo { width: min(36vw, 46svh, 400px); }
+}
+@media (min-width: 701px) and (min-height: 651px) {
+  [data-home-screen] > main { padding-bottom: clamp(12px, 3svh, 32px); }
+}
