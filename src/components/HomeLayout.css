@@ -27,6 +27,7 @@
 }
 .home-title { font-size: clamp(32px, min(5.5vw, 8.1svh), 68px); }
 .home-tags { margin-top: clamp(8px, 2.2svh, 24px); gap: clamp(5px, 1.2svh, 14px) clamp(6px, 1vw, 16px); }
+.home-tags li:nth-last-child(2) { flex-grow: 1; }
 .home-tags li > div { padding: clamp(4px, 1svh, 13px) clamp(8px, 1vw, 16px); font-size: clamp(12px, 1.9svh, 15px); }
 .home-photo { width: min(100%, 46svh, 480px); justify-self: end; }
 .home-photo-caption { font-size: 12px; margin-top: clamp(4px, 1svh, 14px); line-height: 1.2; }
@@ -67,7 +68,6 @@
   .home-chapters-heading > div { flex-shrink: 0; }
   .home-tags { grid-area: tags; margin: 0; gap: 5px 6px; }
   .home-tags li > div { padding: 4px 7px; font-size: 12px; }
-  .home-tags li:last-child { flex-basis: auto; }
   .home-chapters { max-width: 520px; padding: 5px 14px 8px; }
   .home-chapters-heading { margin-bottom: 6px; }
   .home-chapters-heading > p { font-size: 11px; }
@@ -117,7 +117,6 @@
   .home-hero-inner { grid-template-columns: 2.3fr 1fr; padding: 4px 14px; gap: 12px; }
   .home-title { font-size: 28px; }
   .home-tags { margin-top: 4px; gap: 3px 5px; }
-  .home-tags li:last-child { flex-basis: auto; }
   .home-tags li > div { padding: 1px 5px; font-size: 11px; }
   .home-photo { width: min(100%, 35svh); }
   .home-photo-caption { margin-top: 2px; font-size: 9px; line-height: 1.05; }
