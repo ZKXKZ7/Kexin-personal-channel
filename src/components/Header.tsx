@@ -80,17 +80,13 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const section = useSyncExternalStore(subscribeToRoute, readSection);
 
+  const links = section ? [{ href: '#/', label: 'Home' }, ...nav] : nav;
+
   return (
     <header className="sticky top-0 z-40">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-        <a href="#/" aria-label="Xyn’s Journal 首页"
-          className="group inline-flex min-h-11 shrink-0 items-baseline gap-1.5 whitespace-nowrap rounded-sm py-2 text-[25px] leading-none tracking-tight text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-200 sm:text-[29px]">
-          <span className="font-serif italic">Xyn’s</span>
-          <span className="font-serif text-sky-100/85 transition-colors group-hover:text-white">Journal</span>
-        </a>
-
+      <div className="mx-auto flex max-w-5xl items-center justify-end gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <nav className="hidden items-center gap-2 md:flex" aria-label="主导航">
-          {nav.map((item) => (
+          {links.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -120,7 +116,7 @@ export function Header() {
         className={`absolute right-4 top-full w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/10 bg-slate-950/95 shadow-xl md:hidden ${open ? 'block' : 'hidden'}`}
       >
         <nav className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-3 sm:px-6" aria-label="移动端导航">
-          {nav.map((item) => (
+          {links.map((item) => (
             <a
               key={item.href}
               href={item.href}
