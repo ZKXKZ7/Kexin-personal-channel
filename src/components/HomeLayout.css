@@ -223,3 +223,14 @@
   [data-chapter-index] .chapter-cover { padding: 5px; gap: 2px; }
   [data-chapter-index] footer { padding-block: 1px; }
 }
+
+@media (max-height: 680px) and (max-width: 700px) {
+  [data-chapter-index] a[href^="#/thoughts/"].chapter-cover {
+    position: relative; display: grid; grid-template-columns: 22px 1fr;
+    align-content: start; align-items: center; column-gap: 4px; padding: 5px;
+  }
+  [data-chapter-index] a[href^="#/thoughts/"] > div:first-child > svg { position: absolute; right: 4px; bottom: 4px; width: 12px; }
+  [data-chapter-index] a[href^="#/thoughts/"] > div:first-child .relief-emblem { width: 21px; }
+  [data-chapter-index] a[href^="#/thoughts/"] > :is(p, span) { grid-column: 1 / -1; }
+  [data-chapter-index] a[href^="#/thoughts/"] h2 { font-size: 17px; }
+}
