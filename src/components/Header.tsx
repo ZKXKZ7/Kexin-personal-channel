@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { ChevronDown, Copy, Menu, X } from 'lucide-react';
+import { Check, ChevronDown, Copy, Menu, X } from 'lucide-react';
 
 const nav = [
   { href: '#/portfolio', label: 'Portfolio' },
@@ -44,11 +44,17 @@ function ContactMenu() {
     };
   }, [expanded]);
 
+  const resetTimer = useRef<number>();
+  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
+
   async function copy(label: string, value: string) {
     try {
       await navigator.clipboard.writeText(value);
+      window.clearTimeout(resetTimer.current);
       setStatus(label + '已复制');
+      resetTimer.current = window.setTimeout(() => setStatus(''), 1100);
     } catch {
+      window.clearTimeout(resetTimer.current);
       setStatus('请选中文字复制');
     }
   }
@@ -67,7 +73,9 @@ function ContactMenu() {
               <p className="mt-1 select-all break-all text-sm font-medium text-slate-100">{value}</p>
             </div>
             <button type="button" aria-label={'复制' + label} onClick={() => copy(label, value)}
-              className="shrink-0 rounded-lg p-2 text-sky-200 hover:bg-white/10"><Copy size={16} /></button>
+              className="shrink-0 rounded-lg p-2 text-sky-200 hover:bg-white/10">
+              {status === label + '已复制' ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
+            </button>
           </div>
         ))}
         <p role="status" className={status === '请选中文字复制' ? 'text-xs text-sky-200' : 'sr-only'}>{status}</p>
