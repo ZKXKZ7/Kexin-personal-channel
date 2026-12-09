@@ -18,7 +18,7 @@ import { BuptChapter } from './components/BuptChapter';
 import { lifeInterestTrips, travelTrips, portfolioModules, portfolioModuleToTrip } from './data/content';
 
 // Hash routes also work on static hosts and under a GitHub Pages repository path.
-const sectionTitles: Record<string, string> = { portfolio: 'Portfolio', 'life-log': 'Life Log', thoughts: 'Insights' };
+const sectionTitles: Record<string, string> = { portfolio: 'Background', 'life-log': 'Life Log', thoughts: 'Insights' };
 const readRoute = () => {
   const route = window.location.hash.replace(/^#\/?/, '').replace(/\/$/, '');
   return route;
@@ -73,7 +73,7 @@ export default function App() {
             <article className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-8 sm:py-12 lg:px-12">
               <a href={languageTopic ? '#/life-log/language' : isDestination ? '#/life-log/travel' : `#/${section}`} className="inline-flex items-center gap-2 rounded-lg py-2 text-sm text-sky-300 transition hover:text-white focus-visible:outline focus-visible:outline-sky-300">
                 <ArrowLeft className="h-4 w-4" />
-                返回 {languageTopic ? '语言' : section === 'portfolio' ? 'Portfolio' : isDestination ? 'Travel' : 'Life Log'}
+                返回 {languageTopic ? '语言' : section === 'portfolio' ? 'Background' : isDestination ? 'Travel' : 'Life Log'}
               </a>
               <header className="depth-stage mb-10 mt-5">
                 <DepthScene />
