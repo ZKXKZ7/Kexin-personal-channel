@@ -4,7 +4,7 @@ import './CardDirectory.css';
 type Entry = readonly [string, string];
 
 const directories: Record<string, readonly Entry[]> = {
-  '#/portfolio': [['北邮篇章', 'bupt'], ['职业探索', 'career']],
+  '#/background': [['北邮篇章', 'bupt'], ['职业探索', 'career']],
   '#/thoughts': [['产品', 'product'], ['AI', 'ai'], ['国际化', 'internationalization'], ['思考', 'growth']],
   '#/life-log': [['音乐', 'music'], ['运动', 'sports'], ['语言', 'language'], ['旅行', 'travel']],
   '#/life-log/sports': [['攀岩', 'climbing'], ['街舞', 'dance']],
@@ -16,7 +16,7 @@ export function CardDirectory({ parent, title }: { parent: string; title: string
   const entries = directories[parent];
   if (!entries) return null;
   const base = ['#/life-log/travel', '#/life-log/language'].includes(parent) ? '#/life-log' : parent;
-  return <nav className="card-directory" aria-label={title + '子目录'}>
+  return <nav className="card-directory" data-section={parent} aria-label={title + '子目录'}>
     {entries.map(([label, path]) => <a key={path} href={base + '/' + path}><span>{label}</span></a>)}
   </nav>;
 }

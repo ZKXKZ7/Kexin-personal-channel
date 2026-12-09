@@ -18,9 +18,14 @@ import { BuptChapter } from './components/BuptChapter';
 import { lifeInterestTrips, travelTrips, portfolioModules, portfolioModuleToTrip } from './data/content';
 
 // Hash routes also work on static hosts and under a GitHub Pages repository path.
-const sectionTitles: Record<string, string> = { portfolio: 'Background', 'life-log': 'Life Log', thoughts: 'Insights' };
+const sectionTitles: Record<string, string> = { background: 'Background', 'life-log': 'Life Log', thoughts: 'Insights' };
 const readRoute = () => {
   const route = window.location.hash.replace(/^#\/?/, '').replace(/\/$/, '');
+  if (route === 'portfolio' || route.startsWith('portfolio/')) {
+    const canonical = 'background' + route.slice('portfolio'.length);
+    window.history.replaceState(window.history.state, '', '#/' + canonical);
+    return canonical;
+  }
   return route;
 };
 
@@ -36,9 +41,9 @@ export default function App() {
   const isContact = route === 'contact';
   const isHome = !route || isContact;
   const [section, id] = route.split('/');
-  const isLegacyMargin = section === 'portfolio' && id === 'margin';
+  const isLegacyMargin = section === 'background' && id === 'margin';
   const moduleId = isLegacyMargin ? 'bupt' : id;
-  const module = section === 'portfolio' && moduleId ? portfolioModules.find(item => item.id === moduleId) : undefined;
+  const module = section === 'background' && moduleId ? portfolioModules.find(item => item.id === moduleId) : undefined;
   const trip = module ? portfolioModuleToTrip(module) : section === 'life-log' && id
     ? [...lifeInterestTrips, ...travelTrips].find(item => item.id === id) : undefined;
   const thought = section === 'thoughts' && route === `thoughts/${id}`
@@ -51,7 +56,7 @@ export default function App() {
   const tone = moduleId === 'bupt' ? 'lime'
     : section === 'thoughts' || route === 'life-log/sports/dance' ? 'violet'
     : section === 'life-log' ? 'mint' : 'blue';
-  const knownRoute = isHome || (!id && ['portfolio', 'life-log', 'thoughts'].includes(section)) || isDetail || isLanguage || isTravelLog || Boolean(thought);
+  const knownRoute = isHome || (!id && ['background', 'life-log', 'thoughts'].includes(section)) || isDetail || isLanguage || isTravelLog || Boolean(thought);
   const title = languageTopic?.title ?? (isLanguage ? '语言' : undefined) ?? thought?.title ?? (isTravelLog ? 'Travel' : undefined) ?? trip?.name ?? sectionTitles[section] ?? (knownRoute ? 'Home' : 'Page not found');
 
   useEffect(() => {
@@ -66,14 +71,14 @@ export default function App() {
     <div className="depth-site relative" data-tone={tone}>
       <Snowfall />
       <SnowCursor />
-      <div className="relative z-10 min-h-screen overflow-x-hidden" data-home-screen={isHome || undefined} data-chapter-index={["portfolio", "thoughts", "life-log"].includes(route) || undefined}>
+      <div className="relative z-10 min-h-screen overflow-x-hidden" data-home-screen={isHome || undefined} data-chapter-index={["background", "thoughts", "life-log"].includes(route) || undefined}>
         <Header />
         <main ref={mainRef} tabIndex={-1} className="min-h-[calc(100svh-5rem)] outline-none">
           {thought ? <ThoughtDetail topic={thought} /> : isLanguage ? <LifeLog language topic={languageTopic} /> : isTravelLog ? <TravelLog /> : section === 'life-log' && id === 'sports' ? <Sports route={route} /> : module?.id === 'bupt' ? <BuptChapter /> : isDetail && trip ? (
             <article className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-8 sm:py-12 lg:px-12">
               <a href={languageTopic ? '#/life-log/language' : isDestination ? '#/life-log/travel' : `#/${section}`} className="inline-flex items-center gap-2 rounded-lg py-2 text-sm text-sky-300 transition hover:text-white focus-visible:outline focus-visible:outline-sky-300">
                 <ArrowLeft className="h-4 w-4" />
-                返回 {languageTopic ? '语言' : section === 'portfolio' ? 'Background' : isDestination ? 'Travel' : 'Life Log'}
+                返回 {languageTopic ? '语言' : section === 'background' ? 'Background' : isDestination ? 'Travel' : 'Life Log'}
               </a>
               <header className="depth-stage mb-10 mt-5">
                 <DepthScene />
@@ -98,7 +103,7 @@ export default function App() {
           ) : <>
             {isHome && <><Hero /><HomeSections /></>}
             {!isHome && <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-6 lg:px-8"><a href="#/" className="inline-flex items-center gap-2 text-sm text-sky-300 hover:text-white"><ArrowLeft className="h-4 w-4" aria-hidden />返回首页</a></div>}
-            {(section === 'portfolio') && <Portfolio />}
+            {(section === 'background') && <Portfolio />}
             {(section === 'life-log') && <LifeLog />}
             {(section === 'thoughts') && <Thoughts />}
           </>}

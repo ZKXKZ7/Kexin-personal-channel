@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Check, ChevronDown, Copy, Menu, X } from 'lucide-react';
 
 const nav = [
-  { href: '#/portfolio', label: 'Background' },
+  { href: '#/background', label: 'Background' },
   { href: '#/life-log', label: 'Life Log' },
   { href: '#/thoughts', label: 'Insights' },
 ];

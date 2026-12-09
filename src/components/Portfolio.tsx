@@ -35,7 +35,7 @@ export function Portfolio() {
               <a
                 key={mod.id}
                 className={`${cardClass} ${cardColors[index % cardColors.length]}`}
-                href={`#/portfolio/${mod.id}`}
+                href={`#/background/${mod.id}`}
               >
                 <div className={cardStarfield} aria-hidden />
                 <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/[0.04] blur-3xl transition-opacity duration-700 group-hover:opacity-0" />

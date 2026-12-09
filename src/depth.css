@@ -227,7 +227,7 @@
 }
 
 /* Detail pages share one light direction; nested tiles lift independently. */
-.depth-site main > :is(article, section, div):has(:is(.bupt-back, a[href^="#/life-log"], a[href="#/portfolio"], a[href="#/thoughts"])) :is(.depth-stage, .depth-panel, .career-card, .career-tile, .bupt-metrics > div, .bupt-courses > div, .chapter-cover, figure, article.rounded-sm) {
+.depth-site main > :is(article, section, div):has(:is(.bupt-back, a[href^="#/life-log"], a[href="#/background"], a[href="#/thoughts"])) :is(.depth-stage, .depth-panel, .career-card, .career-tile, .bupt-metrics > div, .bupt-courses > div, .chapter-cover, figure, article.rounded-sm) {
   --card-edge: color-mix(in srgb, var(--light) 27%, #101824);
   box-shadow: inset 0 1px 0 #ffffff26, 0 3px 0 -1px var(--card-edge), 0 11px 22px -13px #000c;
 
