@@ -40,7 +40,6 @@ export function SnowCursor() {
     const resetFlakes = () => {
       for (const flake of shiftedFlakes.keys()) {
         flake.style.removeProperty('translate');
-        flake.style.removeProperty('scale');
       }
       shiftedFlakes.clear();
     };
@@ -76,7 +75,7 @@ export function SnowCursor() {
       scrollVelocity *= Math.exp(-7 * dt);
       ctx.clearRect(0, 0, width, height);
       ctx.globalCompositeOperation = 'source-over';
-      ripples = ripples.filter(ripple => ripple.age < 0.72);
+      ripples = ripples.filter(ripple => ripple.age < 1.1);
       for (const ripple of ripples) ripple.age += dt;
       if (ripples.length) {
         // Measure first, then transform the real background flakes in one batch.
@@ -90,23 +89,24 @@ export function SnowCursor() {
         resetFlakes();
         for (const [index, flake] of flakes.entries()) {
           const position = positions[index];
-          let x = 0, y = 0, zoom = 0;
+          let x = 0, y = 0;
           for (const ripple of ripples) {
             const dx = position.x - ripple.x, dy = position.y - ripple.y;
             const distance = Math.hypot(dx, dy);
-            const progress = Math.min(ripple.age / 0.72, 1);
-            const radius = 168 + progress * 48;
-            if (distance >= radius) continue;
-            const envelope = (1 - (distance / radius) ** 2) ** 2;
-            const strength = envelope * Math.min(progress * 16, 1) * (1 - progress) ** 2;
-            const wave = Math.cos((distance - progress * 150) / 32);
-            x += dx * strength * wave * 0.34;
-            y += dy * strength * wave * 0.34;
-            zoom += strength * 0.64;
+            // Each flake responds only after the wavefront reaches it.
+            const phase = (ripple.age - distance / 320) / 0.56;
+            if (phase <= 0 || phase >= 1 || distance >= 168) continue;
+            const pulse = Math.sin(Math.PI * phase) ** 2;
+            const offset = 18 * pulse * (1 - distance / 168) ** 2 / Math.max(distance, 8);
+            x += dx * offset;
+            y += dy * offset;
           }
-          if (zoom < 0.005) continue;
+          const magnitude = Math.hypot(x, y);
+          if (magnitude < 0.01) continue;
+          const damping = 1 / (1 + magnitude / 24);
+          x *= damping;
+          y *= damping;
           flake.style.translate = `${x}px ${y}px`;
-          flake.style.scale = String(1 + Math.min(0.72, zoom));
           shiftedFlakes.set(flake, { x, y });
         }
       } else if (shiftedFlakes.size) {
@@ -187,7 +187,7 @@ export function SnowCursor() {
       const dx = next.x - previous.x, dy = next.y - previous.y;
       const distance = Math.hypot(dx, dy);
       if (distance < 0.5) return;
-      if (pointerMoved && now - lastRippleTime >= 72) {
+      if (pointerMoved && now - lastRippleTime >= 115) {
         ripples.push({ x: next.x, y: next.y, age: 0 });
         lastRippleTime = now;
       }
