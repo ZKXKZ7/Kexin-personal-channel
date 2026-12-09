@@ -27,8 +27,7 @@
 }
 .home-title { font-size: clamp(32px, min(5.5vw, 8.1svh), 68px); }
 .home-tags { margin-top: clamp(8px, 2.2svh, 24px); gap: clamp(5px, 1.2svh, 14px) clamp(6px, 1vw, 16px); }
-.home-tags li:nth-last-child(2) { flex-grow: 1; }
-.home-tags li > div { padding: clamp(4px, 1svh, 13px) clamp(8px, 1vw, 16px); font-size: clamp(12px, 1.9svh, 15px); }
+.home-tags li > div { width: fit-content; padding: clamp(4px, 1svh, 13px) clamp(8px, 1vw, 16px); font-size: clamp(12px, 1.9svh, 15px); }
 .home-photo { width: min(100%, 46svh, 480px); justify-self: end; }
 .home-photo-caption { font-size: 12px; margin-top: clamp(4px, 1svh, 14px); line-height: 1.2; }
 .home-chapters { padding: clamp(6px, 1.65svh, 20px) clamp(16px, 3vw, 32px); }
@@ -271,5 +270,6 @@
   [data-home-screen] .home-photo { width: min(36vw, 46svh, 400px); }
 }
 @media (min-width: 701px) and (min-height: 651px) {
+  [data-home-screen] > main > section:first-child { padding-top: clamp(24px, 5svh, 52px); }
   [data-home-screen] > main { padding-bottom: clamp(12px, 3svh, 32px); }
 }
