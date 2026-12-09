@@ -83,17 +83,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-        <a href="#/" className="group flex min-w-0 items-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-200">
-          <div
-            className="grid h-11 w-11 shrink-0 place-items-center rotate-45 rounded-xl border border-sky-200/30 bg-[radial-gradient(circle_at_35%_25%,#d9efff35,#102238_70%)] text-2xl leading-none text-sky-100 shadow-[inset_0_1px_0_#ffffff36,0_4px_14px_#02061780] group-hover:text-white motion-safe:transition-colors"
-            aria-hidden
-          >
-            <span className="-rotate-45">✦</span>
-          </div>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-slate-100">Kexin</p>
-            <p className="truncate text-[10px] uppercase tracking-[0.14em] text-slate-400">Personal channel</p>
-          </div>
+        <a href="#/" aria-label="Xyn’s Journal 首页"
+          className="group inline-flex min-h-11 shrink-0 items-baseline gap-1.5 whitespace-nowrap rounded-sm py-2 text-[25px] leading-none tracking-tight text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-200 sm:text-[29px]">
+          <span className="font-serif italic">Xyn’s</span>
+          <span className="font-serif text-sky-100/85 transition-colors group-hover:text-white">Journal</span>
         </a>
 
         <nav className="hidden items-center gap-2 md:flex" aria-label="主导航">
