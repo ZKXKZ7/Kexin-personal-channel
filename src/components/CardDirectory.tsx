@@ -12,11 +12,23 @@ const directories: Record<string, readonly Entry[]> = {
   '#/life-log/travel': travelTrips.map(trip => [trip.name, trip.id]),
 };
 
+export function DirectoryLinks({ parent }: { parent: string }) {
+  const base = ['#/life-log/travel', '#/life-log/language'].includes(parent) ? '#/life-log' : parent;
+  return <>{directories[parent]?.map(([label, path]) => {
+    const href = base + '/' + path;
+    return directories[href] ? (
+      <details key={href} className="chapter-branch">
+        <summary>{label}</summary>
+        <div><DirectoryLinks parent={href} /></div>
+      </details>
+    ) : <a key={href} href={href}><span>{label}</span></a>;
+  })}</>;
+}
+
 export function CardDirectory({ parent, title, id }: { parent: string; title: string; id?: string }) {
   const entries = directories[parent];
   if (!entries) return null;
-  const base = ['#/life-log/travel', '#/life-log/language'].includes(parent) ? '#/life-log' : parent;
   return <nav id={id} className="card-directory" data-section={parent} aria-label={title + '子目录'}>
-    {entries.map(([label, path]) => <a key={path} href={base + '/' + path}><span>{label}</span></a>)}
+    <DirectoryLinks parent={parent} />
   </nav>;
 }

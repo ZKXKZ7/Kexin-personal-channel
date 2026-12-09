@@ -4,8 +4,7 @@ import { DepthScene } from './components/DepthScene';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { HomeSections } from './components/HomeSections';
-import { Portfolio } from './components/Portfolio';
-import { ThoughtDetail, Thoughts, thoughtTopics } from './components/Thoughts';
+import { ThoughtDetail, thoughtTopics } from './components/Thoughts';
 import { LifeLog, TravelLog, languageTopics } from './components/LifeLog';
 import { Footer } from './components/Footer';
 import { Snowfall } from './components/Snowfall';
@@ -39,12 +38,10 @@ function AmbientEffects() {
 // Hash routes also work on static hosts and under a GitHub Pages repository path.
 const sectionTitles: Record<string, string> = { background: 'Background', 'life-log': 'Life Log', thoughts: 'Insights' };
 const readRoute = () => {
-  const route = window.location.hash.replace(/^#\/?/, '').replace(/\/$/, '');
-  if (route === 'portfolio' || route.startsWith('portfolio/')) {
-    const canonical = 'background' + route.slice('portfolio'.length);
-    window.history.replaceState(window.history.state, '', '#/' + canonical);
-    return canonical;
-  }
+  const raw = window.location.hash.replace(/^#\/?/, '').replace(/\/$/, '');
+  const sectionPath = raw.replace(/^portfolio(?=\/|$)/, 'background');
+  const route = Object.keys(sectionTitles).includes(sectionPath) ? 'home/' + sectionPath : sectionPath;
+  if (route !== raw) window.history.replaceState(window.history.state, '', '#/' + route);
   return route;
 };
 
@@ -59,7 +56,8 @@ export default function App() {
   }, []);
 
   const isContact = route === 'contact';
-  const isHome = !route || isContact;
+  const homeSection = Object.keys(sectionTitles).find(key => route === 'home/' + key);
+  const isHome = !route || isContact || Boolean(homeSection);
   const [section, id] = route.split('/');
   const isLegacyMargin = section === 'background' && id === 'margin';
   const moduleId = isLegacyMargin ? 'bupt' : id;
@@ -92,6 +90,7 @@ export default function App() {
     document.title = `${title} | Kexin`;
     window.scrollTo({ top: positions.get(entry) ?? 0, behavior: 'instant' });
     mainRef.current?.focus({ preventScroll: true });
+    if (homeSection) document.getElementById('chapter-' + homeSection)?.scrollIntoView({ block: 'center' });
     if (isContact) document.getElementById('contact')?.focus();
     if (isLegacyMargin) document.getElementById('bupt-volunteering')?.scrollIntoView({ behavior: 'instant' });
     window.addEventListener('scroll', remember, { passive: true });
@@ -99,13 +98,13 @@ export default function App() {
       window.removeEventListener('scroll', remember);
       history.scrollRestoration = previousRestoration;
     };
-  }, [route, title, isContact, isLegacyMargin]);
+  }, [route, title, homeSection, isContact, isLegacyMargin]);
 
   return (
     <div className="depth-site relative" data-tone={tone}>
       <AmbientEffects />
-      <div className="relative z-10 min-h-screen overflow-x-hidden" data-home-screen={isHome || undefined} data-chapter-index={["background", "thoughts", "life-log"].includes(route) || undefined}>
-        <Header />
+      <div className="relative z-10 min-h-screen overflow-x-hidden" data-home-screen={isHome || undefined}>
+        <Header key={route} />
         <main ref={mainRef} tabIndex={-1} className="min-h-[calc(100svh-5rem)] outline-none">
           {thought ? <ThoughtDetail topic={thought} /> : isLanguage ? <LifeLog language topic={languageTopic} /> : isTravelLog ? <TravelLog /> : section === 'life-log' && id === 'sports' ? <Suspense fallback={<p role="status" className="p-6 text-slate-300">正在加载运动篇章…</p>}><Sports route={route} /></Suspense> : module?.id === 'bupt' ? <BuptChapter /> : isDetail && trip ? (
             <article className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-8 sm:py-12 lg:px-12">
@@ -133,13 +132,8 @@ export default function App() {
                 <a className="depth-kicker w-fit" href="#/">返回首页</a>
               </section>
             </div>
-          ) : <>
-            {isHome && <><Hero /><HomeSections /></>}
-            {!isHome && <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-6 lg:px-8"><a href="#/" className="inline-flex items-center gap-2 text-sm text-sky-300 hover:text-white"><ArrowLeft className="h-4 w-4" aria-hidden />返回首页</a></div>}
-            {(section === 'background') && <Portfolio />}
-            {(section === 'life-log') && <LifeLog />}
-            {(section === 'thoughts') && <Thoughts />}
-          </>}
+          ) : <><Hero /><HomeSections key={route} initialSection={homeSection} /></>}
+
         </main>
         <div id={isHome ? 'contact' : undefined} tabIndex={isHome ? -1 : undefined} className="outline-none">
           <Footer />

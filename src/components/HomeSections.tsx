@@ -8,8 +8,8 @@ const sections = [
   { href: '#/life-log', number: '03', title: 'Life Log', subtitle: '生活的切片', description: '在旅途、音乐与运动之间，发现生活的不同节奏。', detail: 'Travel · Music · Sports · Language', icon: Compass, color: 'text-emerald-300', background: 'from-emerald-400/25' },
 ];
 
-export function HomeSections() {
-  const [expanded, setExpanded] = useState<string | null>(null);
+export function HomeSections({ initialSection }: { initialSection?: string }) {
+  const [expanded, setExpanded] = useState<string | null>(initialSection ? "#/" + initialSection : null);
   return (
     <section aria-labelledby="chapters-title" className="home-chapters mx-auto w-full max-w-7xl">
       <div className="home-chapters-heading flex items-end justify-between gap-2">
@@ -20,25 +20,23 @@ export function HomeSections() {
       </div>
       <div className="home-chapter-grid grid">
         {sections.map(({ href, number, title, subtitle, description, detail, icon: Icon, color, background }) => (
-          <div key={href} className="directory-host" data-open={expanded === href || undefined}>
-          <a href={href} className={`chapter-cover relief-card group relative flex flex-col rounded-3xl border border-white/20 bg-gradient-to-br ${background} to-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300`}>
+          <div key={href} id={"chapter-" + href.slice(2)} className="directory-host" data-open={expanded === href || undefined}>
+          <button type="button" aria-expanded={expanded === href} aria-controls={"home-links-" + number} onClick={() => setExpanded(expanded === href ? null : href)} className={`w-full text-left chapter-cover relief-card group relative flex flex-col rounded-3xl border border-white/20 bg-gradient-to-br ${background} to-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300`}>
             <div className="home-card-top items-center justify-between">
               <span className={`relief-emblem grid place-items-center ${color}`}><Icon className="home-card-icon" strokeWidth={1.4} aria-hidden /></span>
               <span className="relief-inset px-3 py-1 font-mono text-xs tracking-widest text-slate-300">/{number}</span>
             </div>
+            <span aria-hidden="true" className="ml-auto text-sky-200 md:hidden" style={{gridColumn: 3, gridRow: "1 / span 2"}}>{expanded === href ? "⌃" : "⌄"}</span>
             <p className={`home-card-subtitle text-xs tracking-widest ${color}`}>{subtitle}</p>
             <h3 className="font-semibold tracking-tight text-slate-50">{title}</h3>
             <p className="home-card-description relief-inset text-slate-300">{description}</p>
             <div className="home-card-foot mt-auto flex items-center justify-between gap-2 border-t border-white/10">
               <span className="text-xs text-slate-400">{detail}</span>
               <span className={`relief-emblem flex shrink-0 items-center gap-2 rounded-full border border-white/20 bg-white/10 text-xs font-semibold transition group-hover:bg-white/20 group-active:bg-white/30 ${color}`}>
-                进入 <ArrowRight className="h-4 w-4 transition motion-safe:group-hover:translate-x-1" aria-hidden />
+                目录 <ArrowRight className="h-4 w-4 transition motion-safe:group-hover:translate-x-1" aria-hidden />
               </span>
             </div>
-          </a>
-          <button type="button" className="home-directory-toggle" aria-label={title + '子目录'}
-            aria-expanded={expanded === href} aria-controls={'home-links-' + number}
-            onClick={() => setExpanded(expanded === href ? null : href)}>目录 <span aria-hidden="true">⌄</span></button>
+          </button>
           <CardDirectory id={'home-links-' + number} parent={href} title={title} />
           </div>
         ))}

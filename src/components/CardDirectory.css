@@ -20,7 +20,7 @@
     opacity: 0;
     transition: opacity 240ms ease;
   }
-  .directory-host:is(:hover, :focus-within):has(> .card-directory)::after { opacity: 1; }
+  .directory-host:is(:hover, :focus-within, [data-open]):has(> .card-directory)::after { opacity: 1; }
 
   .card-directory {
     position: absolute;
@@ -65,15 +65,15 @@
     padding-bottom: 2px;
     transition: background-size 200ms ease-out;
   }
-  .directory-host:is(:hover, :focus-within) > .card-directory {
+  .directory-host:is(:hover, :focus-within, [data-open]) > .card-directory {
     opacity: 1; visibility: visible; transition: opacity 250ms ease 85ms, visibility 0s;
   }
-  .directory-host:is(:hover, :focus-within) > .card-directory a { transform: none; }
+  .directory-host:is(:hover, :focus-within, [data-open]) > .card-directory a { transform: none; }
   .card-directory a:is(:hover,:focus-visible) span { background-size: 100% 1px; color: white; }
   .directory-host:has(> .card-directory) > .chapter-cover > * {
     transition: opacity 220ms ease;
   }
-  .directory-host:has(> .card-directory):is(:hover, :focus-within) > .chapter-cover > * {
+  .directory-host:has(> .card-directory):is(:hover, :focus-within, [data-open]) > .chapter-cover > * {
     opacity: .19;
   }
 }
@@ -113,4 +113,19 @@
   }
   .card-directory a::after { content: '›'; margin-left: auto; color: #8da6bd; }
   .card-directory a:focus-visible { outline: 2px solid var(--light); }
+}
+
+.chapter-branch summary { cursor: pointer; padding: .45em 0; font-family: Georgia, "Songti SC", serif; }
+.chapter-branch > div { padding-left: .75em; font-size: .85em; border-left: 1px solid #b8dfff33; }
+.chapter-nav-links { max-height: 52svh; overflow: auto; padding: .5rem; border-radius: 1rem; background: #0d1c2f; }
+.chapter-nav-links a, .chapter-nav-links summary { display: block; padding: .6rem .75rem; color: #e4f0fc; }
+.chapter-nav-links summary { display: list-item; }
+.chapter-nav-links a:hover { background: #ffffff10; border-radius: .5rem; }
+@media (min-width: 768px) {
+  .chapter-nav-links { position: absolute; top: calc(100% + .4rem); left: 50%; transform: translateX(-50%); width: 12rem; box-shadow: 0 8px 24px #02061770; }
+}
+@media (hover: none), (pointer: coarse), (max-width: 700px) {
+  .home-chapter-grid .directory-host:not([data-open]) > .card-directory { display: none; }
+  .card-directory .chapter-branch[open] { grid-column: 1 / -1; }
+  .card-directory summary { min-height: 44px; padding: .6rem; }
 }

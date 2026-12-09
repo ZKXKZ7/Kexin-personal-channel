@@ -1,3 +1,4 @@
+import { DirectoryLinks } from './CardDirectory';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Check, ChevronDown, Copy, Menu, X } from 'lucide-react';
 
@@ -88,22 +89,39 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const section = useSyncExternalStore(subscribeToRoute, readSection);
 
-  const links = section ? [{ href: '#/', label: 'Home' }, ...nav] : nav;
+  const links = section && section !== 'home' ? [{ href: '#/', label: 'Home' }, ...nav] : nav;
+
+  const [menu, setMenu] = useState<string | null>(null);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const outside = (e: PointerEvent) => {
+      if (!header.current?.contains(e.target as Node)) { setMenu(null); setOpen(false); }
+    };
+    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(null); };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, []);
+  const sectionLinks = links.map(item => item.href === '#/' ? (
+    <a key={item.href} className={navLink} href={item.href}>{item.label}</a>
+  ) : (
+    <div key={item.href} className="relative">
+      <button type="button" className={navLink + ' w-full'} aria-expanded={menu === item.href}
+        onClick={() => setMenu(menu === item.href ? null : item.href)}>{item.label}</button>
+      {menu === item.href && <div className="chapter-nav-links" onClick={e => {
+        if ((e.target as HTMLElement).closest('a')) { setMenu(null); setOpen(false); }
+      }}><DirectoryLinks parent={item.href} /></div>}
+    </div>
+  ));
 
   return (
-    <header className="sticky top-0 z-40">
+    <header ref={header} className="sticky top-0 z-40">
       <div className="mx-auto flex max-w-5xl items-center justify-center gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <nav className="hidden items-center gap-2 md:flex" aria-label="主导航">
-          {links.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={item.href === `#/${section}` ? 'location' : undefined}
-              className={navLink}
-            >
-              {item.label}
-            </a>
-          ))}
+          {sectionLinks}
           <ContactMenu />
         </nav>
 
@@ -124,17 +142,7 @@ export function Header() {
         className={`absolute inset-x-0 top-full mx-auto w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/10 bg-slate-950/95 shadow-xl md:hidden ${open ? 'block' : 'hidden'}`}
       >
         <nav className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-3 sm:px-6" aria-label="移动端导航">
-          {links.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={item.href === `#/${section}` ? 'location' : undefined}
-              className={navLink}
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </a>
-          ))}
+          {sectionLinks}
           <ContactMenu />
         </nav>
       </div>
