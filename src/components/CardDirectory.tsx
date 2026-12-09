@@ -17,6 +17,6 @@ export function CardDirectory({ parent, title }: { parent: string; title: string
   if (!entries) return null;
   const base = ['#/life-log/travel', '#/life-log/language'].includes(parent) ? '#/life-log' : parent;
   return <nav className="card-directory" aria-label={title + '子目录'}>
-    {entries.map(([label, path]) => <a key={path} href={base + '/' + path}>{label}</a>)}
+    {entries.map(([label, path]) => <a key={path} href={base + '/' + path}><span>{label}</span></a>)}
   </nav>;
 }

@@ -4,30 +4,50 @@
 
 @media (hover: hover) and (pointer: fine) and (min-width: 701px) {
   .card-directory {
-    display: grid;
     position: absolute;
     z-index: 3;
-    top: 8%; right: 5%;
-    width: max-content; max-width: 43%; max-height: 84%;
-    overflow: auto;
-    padding: 5px 12px;
-    border-inline-start: 1px solid #aad8ea45;
-    border-radius: 0 9px 9px 0;
-    background: linear-gradient(100deg, #112134ef, #122035f5);
-    color: #d7e8f3;
-    font-size: 13px; line-height: 1.55;
-    opacity: 0; visibility: hidden;
-    transform: translateX(7px);
-    transition: opacity 200ms ease, transform 260ms ease-out, visibility 0s 260ms;
+    inset: 6% 3% 6% auto;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: safe center;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    opacity: 0;
+    visibility: hidden;
+    color: #e7f2fa;
+    text-align: center;
+    font-size: clamp(13px, 1.1vw, 16px);
+    font-weight: 600;
+    line-height: 1.25;
+    transition: opacity 180ms ease, visibility 0s 180ms;
+  }
+  .home-chapter-grid .card-directory { inset-block: 5% 49%; }
+  .card-directory a {
+    flex: none;
+    padding: clamp(2px, .42svh, 5px) 0;
+    transform: translateY(5px);
+    transition: transform 320ms cubic-bezier(.2,.7,.2,1), color 160ms;
+  }
+  .card-directory a span {
+    background: linear-gradient(currentColor,currentColor) center bottom / 0 1px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 200ms ease-out;
   }
   .directory-host:is(:hover, :focus-within) > .card-directory {
-    opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+    opacity: 1; visibility: visible; transition-delay: 0s;
   }
-  .card-directory a { display: block; padding: 1px 4px; text-decoration-color: transparent; }
-  .card-directory a:is(:hover,:focus-visible) { color: white; text-decoration: underline; text-underline-offset: 4px; }
-  .directory-host .home-card-top > .relief-inset { transition: opacity 160ms; }
-  .directory-host:is(:hover,:focus-within) .home-card-top > .relief-inset { opacity: 0; }
+  .directory-host:is(:hover, :focus-within) > .card-directory a { transform: none; }
+  .card-directory a:is(:hover,:focus-visible) span { background-size: 100% 1px; color: white; }
+  .directory-host .home-card-top > .relief-inset,
+  [data-chapter-index] .directory-host:has(.card-directory) .chapter-cover > div:first-child { transition: opacity 160ms; }
+  .directory-host:is(:hover,:focus-within) .home-card-top > .relief-inset,
+  [data-chapter-index] .directory-host:has(.card-directory):is(:hover,:focus-within) .chapter-cover > div:first-child { opacity: 0; }
+  [data-chapter-index] .directory-host:has(.card-directory) .chapter-cover > .relief-inset { transition: width 240ms ease; width: 100%; }
+  [data-chapter-index] .directory-host:has(.card-directory):is(:hover,:focus-within) .chapter-cover > .relief-inset { width: 56%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .directory-host .card-directory { transition: none; transform: none; }
+  .directory-host *, .directory-host *::after { transition-duration: 0s !important; }
+  .directory-host .card-directory a { transform: none; }
 }
