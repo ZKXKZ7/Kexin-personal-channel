@@ -11,7 +11,7 @@ export function HomeSections() {
     <section aria-labelledby="chapters-title" className="home-chapters mx-auto w-full max-w-7xl">
       <div className="home-chapters-heading flex items-end justify-between gap-2">
         <div>
-          <p className="home-chapters-kicker text-xs uppercase tracking-[0.25em] text-slate-500">Explore my journal</p>
+          <p className="home-chapters-kicker uppercase tracking-[0.25em] text-slate-500">Explore my journal</p>
           <h2 id="chapters-title" className="font-semibold text-slate-100">从这里，认识我</h2>
         </div>
         <p className="text-sm text-slate-400">三个篇章，随意翻阅。</p>
@@ -19,7 +19,7 @@ export function HomeSections() {
       <div className="home-chapter-grid grid">
         {sections.map(({ href, number, title, subtitle, description, detail, icon: Icon, color, background }) => (
           <a key={href} href={href} className={`chapter-cover relief-card group relative flex flex-col rounded-3xl border border-white/20 bg-gradient-to-br ${background} to-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300`}>
-            <div className="home-card-top flex items-center justify-between">
+            <div className="home-card-top items-center justify-between">
               <span className={`relief-emblem grid place-items-center ${color}`}><Icon className="home-card-icon" strokeWidth={1.4} aria-hidden /></span>
               <span className="relief-inset px-3 py-1 font-mono text-xs tracking-widest text-slate-300">/{number}</span>
             </div>

@@ -29,14 +29,14 @@
 .home-tags { margin-top: clamp(8px, 2.2svh, 24px); gap: clamp(5px, 1.2svh, 14px) clamp(6px, 1vw, 16px); }
 .home-tags li > div { padding: clamp(4px, 1svh, 13px) clamp(8px, 1vw, 16px); font-size: clamp(12px, 1.9svh, 15px); }
 .home-photo { width: min(100%, 46svh, 480px); justify-self: end; }
-.home-photo-caption { margin-top: clamp(4px, 1svh, 14px); line-height: 1.2; }
+.home-photo-caption { font-size: 12px; margin-top: clamp(4px, 1svh, 14px); line-height: 1.2; }
 .home-chapters { padding: clamp(6px, 1.65svh, 20px) clamp(16px, 3vw, 32px); }
 .home-chapters-heading { margin-bottom: clamp(7px, 1.4svh, 17px); }
 .home-chapters-heading h2 { font-size: clamp(18px, 3.1svh, 30px); line-height: 1.2; }
-.home-chapters-kicker { margin-bottom: clamp(2px, .5svh, 6px); }
+.home-chapters-kicker { font-size: 12px; margin-bottom: clamp(2px, .5svh, 6px); }
 .home-chapter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.8vw, 28px); }
 .home-chapter-grid .chapter-cover { padding: clamp(11px, 2.15svh, 28px) clamp(12px, 1.9vw, 28px); }
-.home-card-top { margin-bottom: clamp(5px, 1.3svh, 17px); }
+.home-card-top { display: flex; margin-bottom: clamp(5px, 1.3svh, 17px); }
 .home-card-top .relief-emblem { width: clamp(28px, 5.1svh, 48px); aspect-ratio: 1; }
 .home-card-icon { width: 58%; height: 58%; }
 .home-card-subtitle { margin-bottom: 2px; }
@@ -54,15 +54,17 @@
 @media (max-width: 700px) and (orientation: portrait) {
   .home-hero-inner {
     grid-template-columns: 1fr 1fr;
-    grid-template-areas: 'title photo' 'tags tags';
+    grid-template-areas: 'title photo' 'caption caption' 'tags tags';
     gap: clamp(6px, 1.4svh, 16px) 10px;
     max-width: 520px;
     padding: clamp(6px, 1.7svh, 17px) 14px;
   }
   .home-intro { display: contents; }
   .home-title { grid-area: title; font-size: clamp(29px, 7.3vw, 43px); }
-  .home-photo { grid-area: photo; width: min(100%, 23svh); }
-  .home-photo-caption { font-size: 10px; }
+  .home-hero-inner .home-photo, .home-photo > div { display: contents; }
+  .home-photo .depth-portrait { grid-area: photo; justify-self: end; width: min(100%, 23svh); }
+  .home-photo-caption { grid-area: caption; justify-self: end; margin: 0; font-size: 10px; }
+  .home-chapters-heading > div { flex-shrink: 0; }
   .home-tags { grid-area: tags; margin: 0; gap: 5px 6px; }
   .home-tags li > div { padding: 4px 7px; font-size: 12px; }
   .home-tags li:last-child { flex-basis: auto; }
@@ -94,11 +96,20 @@
 @media (max-height: 650px) and (max-width: 700px) and (orientation: portrait) {
   [data-home-screen] > header > div:first-child { padding-block: 2px; }
   .home-hero-inner { padding-block: 4px; gap: 5px 8px; }
-  .home-photo { width: min(100%, 19svh); }
+  .home-photo .depth-portrait { width: min(100%, 18svh); }
   .home-tags li > div { padding: 2px 6px; }
   .home-tags { gap: 4px; }
   .home-chapter-grid .chapter-cover { padding-block: 4px; row-gap: 2px; }
-  .home-chapters-heading > div { display: flex; flex-direction: column; }
+  .home-card-description { font-size: 11px; }
+  .home-chapters-heading { margin-bottom: 4px; }
+  .home-chapters-kicker { letter-spacing: .13em; }
+  [data-home-screen] footer { padding-block: 2px; }
+}
+@media (min-height: 481px) and (max-height: 650px) and (orientation: landscape) {
+  .home-photo { width: min(100%, 34svh); }
+  .home-hero-inner { padding-block: 7px; }
+  .home-card-top { margin-bottom: 4px; }
+  .home-chapters { padding-block: 6px; }
 }
 @media (max-height: 480px) and (orientation: landscape) {
   [data-home-screen] > header > div:first-child { padding-block: 2px; }
@@ -108,8 +119,9 @@
   .home-tags { margin-top: 4px; gap: 3px 5px; }
   .home-tags li:last-child { flex-basis: auto; }
   .home-tags li > div { padding: 1px 5px; font-size: 11px; }
-  .home-photo { width: min(100%, 32svh); }
-  .home-photo-caption { margin-top: 2px; font-size: 9px; }
+  .home-photo { width: min(100%, 35svh); }
+  .home-photo-caption { margin-top: 2px; font-size: 9px; line-height: 1.05; }
+  .home-card-top { line-height: 1; }
   .home-chapters { padding: 3px 10px; }
   .home-chapters-heading { margin-bottom: 4px; align-items: center; }
   .home-chapters-heading > div { display: flex; align-items: center; gap: 8px; }
@@ -128,4 +140,11 @@
   .home-card-foot > span { font-size: 9px; }
   .home-card-foot .relief-emblem { gap: 2px; padding: 1px 4px; line-height: 1.2; }
   .home-card-foot svg { width: 10px; height: 10px; }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  .home-hero-inner { padding-block: 3px; }
+  .home-photo { width: min(100%, 29svh); }
+  .home-photo-caption { width: 140px; margin-inline-start: calc(100% - 140px); }
+  .home-card-top { margin-bottom: 0; }
+  .home-chapter-grid .chapter-cover { padding-block: 4px; }
 }

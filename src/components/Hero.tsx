@@ -24,7 +24,7 @@ export function Hero() {
                 key={text}
                 className={`min-w-0 max-w-full ${wide ? 'basis-full' : ''}`}
               >
-                <div className="relative isolate overflow-hidden rounded-xl border border-sky-200/30 bg-gradient-to-br from-[#284562] via-[#16283e] to-[#0c172a] font-medium leading-snug text-sky-50 shadow-[0_4px_0_#080f20,0_5px_0_#2b455e,0_14px_28px_-10px_#020617,inset_0_1px_0_#bae6fd66] before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[linear-gradient(118deg,#bae6fd2b,transparent_43%,transparent_65%,#7dd3fc17)] hover:border-sky-200/60 motion-safe:transition-all motion-safe:duration-300 motion-safe:hover:-translate-y-1">
+                <div className="relative isolate overflow-hidden rounded-xl border border-sky-200/30 bg-gradient-to-br from-[#284562] via-[#16283e] to-[#0c172a] font-medium leading-snug text-sky-50 shadow-[0_4px_0_#080f20,0_5px_0_#2b455e,0_14px_28px_-10px_#020617,inset_0_1px_0_#bae6fd66] before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[linear-gradient(118deg,#bae6fd2b,transparent_43%,transparent_65%,#7dd3fc17)] hover:border-sky-200/60 motion-safe:transition-[transform,border-color] motion-safe:duration-300 motion-safe:hover:-translate-y-1">
                   {text}
                 </div>
               </li>
@@ -48,7 +48,7 @@ export function Hero() {
                 decoding="async"
               />
             </div>
-            <p className="home-photo-caption text-center text-xs text-slate-500">
+            <p className="home-photo-caption text-center text-slate-500">
               Queen Mary University of London · Graduate Centre
             </p>
           </div>
