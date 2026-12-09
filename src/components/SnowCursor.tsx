@@ -82,7 +82,7 @@ export function SnowCursor() {
       ctx.globalCompositeOperation = 'source-over';
       ripples = ripples.filter(ripple => ripple.age < waveLifetime);
       for (const ripple of ripples) ripple.age += dt;
-      if (ripples.length) {
+      if (ripples.length || shiftedFlakes.size) {
         // Measure first, then transform the real background flakes in one batch.
         const flakes = Array.from(document.querySelectorAll<HTMLElement>('.sf-layer .sf-flake'));
         const positions = flakes.map(flake => {
@@ -91,7 +91,7 @@ export function SnowCursor() {
           return { x: rect.left + rect.width / 2 - (offset?.x ?? 0),
             y: rect.top + rect.height / 2 - (offset?.y ?? 0) };
         });
-        resetFlakes();
+        const response = 1 - Math.exp(-5 * dt);
         for (const [index, flake] of flakes.entries()) {
           const position = positions[index];
           let x = 0, y = 0;
@@ -107,15 +107,21 @@ export function SnowCursor() {
             y += dy * offset;
           }
           const magnitude = Math.hypot(x, y);
-          if (magnitude < 0.01) continue;
+          const previousOffset = shiftedFlakes.get(flake);
+          if (!previousOffset && magnitude < 0.02) continue;
           const damping = 1 / (1 + magnitude / 44);
-          x *= damping;
-          y *= damping;
+          const oldX = previousOffset?.x ?? 0, oldY = previousOffset?.y ?? 0;
+          x = oldX + (x * damping - oldX) * response;
+          y = oldY + (y * damping - oldY) * response;
+          if (magnitude < 0.02 && Math.hypot(x, y) < 0.02) {
+            flake.style.removeProperty('translate');
+            shiftedFlakes.delete(flake);
+            continue;
+          }
           flake.style.translate = `${x}px ${y}px`;
           shiftedFlakes.set(flake, { x, y });
         }
-      } else if (shiftedFlakes.size) {
-        resetFlakes();
+
       }
       wisps = wisps.filter(w => w.age < w.life);
       for (const w of wisps) {
@@ -172,7 +178,7 @@ export function SnowCursor() {
         }
         ctx.restore();
       }
-      if (crystals.length || wisps.length || ripples.length) frame = requestAnimationFrame(draw);
+      if (crystals.length || wisps.length || ripples.length || shiftedFlakes.size) frame = requestAnimationFrame(draw);
       else frame = 0;
     };
 
