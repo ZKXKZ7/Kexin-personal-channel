@@ -66,7 +66,7 @@ export default function App() {
     <div className="depth-site relative" data-tone={tone}>
       <Snowfall />
       <SnowCursor />
-      <div className="relative z-10 min-h-screen overflow-x-hidden">
+      <div className="relative z-10 min-h-screen overflow-x-hidden" data-journal-home={isHome || undefined}>
         <Header />
         <main ref={mainRef} tabIndex={-1} className="min-h-[calc(100svh-5rem)] outline-none">
           {thought ? <ThoughtDetail topic={thought} /> : isLanguage ? <LifeLog language topic={languageTopic} /> : isTravelLog ? <TravelLog /> : section === 'life-log' && id === 'sports' ? <Sports route={route} /> : module?.id === 'bupt' ? <BuptChapter /> : isDetail && trip ? (
