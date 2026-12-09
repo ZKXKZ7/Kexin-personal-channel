@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { DepthScene } from './components/DepthScene';
 import { Header } from './components/Header';
@@ -46,6 +46,7 @@ const readRoute = () => {
 
 export default function App() {
   const [route, setRoute] = useState(readRoute);
+  const scrollPositions = useRef(new Map<string, number>());
   const mainRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const update = () => setRoute(readRoute());
@@ -74,12 +75,26 @@ export default function App() {
   const knownRoute = isHome || (!id && ['background', 'life-log', 'thoughts'].includes(section)) || isDetail || isLanguage || isTravelLog || Boolean(thought);
   const title = languageTopic?.title ?? (isLanguage ? '语言' : undefined) ?? thought?.title ?? (isTravelLog ? 'Travel' : undefined) ?? trip?.name ?? sectionTitles[section] ?? (knownRoute ? 'Home' : 'Page not found');
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const history = window.history;
+    const previousRestoration = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
+    const entry = history.state?.journalEntry ?? crypto.randomUUID();
+    history.replaceState({ ...history.state, journalEntry: entry }, '');
+    const positions = scrollPositions.current;
+    const remember = () => {
+      if (history.state?.journalEntry === entry) positions.set(entry, window.scrollY);
+    };
     document.title = `${title} | Kexin`;
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo({ top: positions.get(entry) ?? 0, behavior: 'instant' });
     mainRef.current?.focus({ preventScroll: true });
     if (isContact) document.getElementById('contact')?.focus();
     if (isLegacyMargin) document.getElementById('bupt-volunteering')?.scrollIntoView({ behavior: 'instant' });
+    window.addEventListener('scroll', remember, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', remember);
+      history.scrollRestoration = previousRestoration;
+    };
   }, [route, title, isContact, isLegacyMargin]);
 
   return (
