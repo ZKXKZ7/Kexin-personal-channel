@@ -13,9 +13,9 @@ export function Hero() {
     <section className="relative overflow-hidden">
       <div className="home-hero-inner relative mx-auto max-w-5xl">
         <div className="home-intro">
-          <h1 className="home-title text-balance font-bold leading-[1.1] tracking-[-0.065em] text-slate-50 [filter:drop-shadow(0_1px_0_#91aec8)_drop-shadow(0_2px_0_#577995)_drop-shadow(0_3px_0_#263f59)_drop-shadow(0_7px_12px_#020617)]">
+          <h1 className="home-title text-balance font-serif font-normal leading-[1.1] tracking-tight text-slate-50 [filter:drop-shadow(0_1px_0_#91aec8)_drop-shadow(0_2px_0_#577995)_drop-shadow(0_3px_0_#263f59)_drop-shadow(0_7px_12px_#020617)]">
             <span className="bg-[linear-gradient(180deg,#ffffff_15%,#eaf5ff_46%,#a9c5dc_76%,#d8edff_96%)] bg-clip-text text-transparent [-webkit-text-stroke:0.45px_#c4dcee]">
-              Xyn&apos;s Journal
+              <i>Xyn’s</i> Journal
             </span>
           </h1>
           <ul aria-label="个人介绍" className="home-tags flex max-w-xl flex-wrap">
