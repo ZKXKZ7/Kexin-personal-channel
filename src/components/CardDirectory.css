@@ -3,33 +3,57 @@
 .card-directory { display: none; }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 701px) {
+  .directory-host:has(> .card-directory) { container-type: inline-size; }
+  .directory-host:has(> .card-directory)::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: calc(1.5rem - 1px);
+    background: linear-gradient(90deg, transparent 8%, rgb(10 21 37 / .22) 42%, rgb(10 21 37 / .93) 76%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+  .directory-host:is(:hover, :focus-within):has(> .card-directory)::after { opacity: 1; }
+
   .card-directory {
     position: absolute;
     z-index: 3;
-    inset: 6% 3% 6% auto;
-    width: 44%;
-    display: flex;
-    flex-direction: column;
+    inset: 12% 7% 12% auto;
+    width: 45%;
+    display: grid;
+    grid-auto-rows: minmax(min-content, 1fr);
     align-items: stretch;
-    justify-content: safe center;
     overflow-y: auto;
     scrollbar-width: thin;
     opacity: 0;
     visibility: hidden;
     color: #f4f9ff;
-    text-align: center;
-    font-size: clamp(15px, 1.4vw, 20px);
+    text-align: left;
+    font-size: clamp(17px, 6.4cqw, 28px);
     font-weight: 600;
     line-height: 1.25;
     transition: opacity 180ms ease, visibility 0s 180ms;
   }
 
   .card-directory a {
-    flex: none;
-    padding: clamp(3px, .65svh, 7px) 0;
+    display: flex;
+    align-items: center;
+    padding: 2px 0;
     transform: translateY(5px);
     transition: transform 320ms cubic-bezier(.2,.7,.2,1), color 160ms;
   }
+  .card-directory a + a { border-top: 1px solid rgb(188 221 243 / .15); }
+  .card-directory:has(> a:nth-child(2):last-child) {
+    inset-block: 16%;
+    font-size: clamp(20px, 7.5cqw, 33px);
+  }
+  .card-directory:has(> a:nth-child(5)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: .65em;
+    font-size: clamp(15px, 4.4cqw, 23px);
+  }
+  .card-directory:has(> a:nth-child(5)) a:nth-child(2) { border-top: 0; }
   .card-directory a span {
     background: linear-gradient(currentColor,currentColor) center bottom / 0 1px no-repeat;
     padding-bottom: 2px;
@@ -44,7 +68,7 @@
     transition: opacity 220ms ease;
   }
   .directory-host:has(> .card-directory):is(:hover, :focus-within) > .chapter-cover > * {
-    opacity: .12;
+    opacity: .19;
   }
 }
 @media (prefers-reduced-motion: reduce) {
