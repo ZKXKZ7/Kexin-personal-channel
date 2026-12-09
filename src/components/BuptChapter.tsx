@@ -130,7 +130,7 @@ export function BuptChapter() {
   return (
     <article className="bupt-page">
       <div className="bupt-content">
-        <a className="bupt-back" href="#/portfolio"><ArrowLeft size={16} aria-hidden="true" />返回 Portfolio</a>
+        <a className="bupt-back" href="#/portfolio"><ArrowLeft size={16} aria-hidden="true" />返回 Background</a>
         <header className="depth-stage bupt-hero">
           <DepthScene />
           <div>
