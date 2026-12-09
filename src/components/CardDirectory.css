@@ -75,3 +75,36 @@
   .directory-host *, .directory-host *::after { transition-duration: 0s !important; }
   .directory-host .card-directory a { transform: none; }
 }
+
+@media (hover: none), (pointer: coarse), (max-width: 700px) {
+  .directory-host:has(> .card-directory) {
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.5rem;
+    background: #101c2b;
+    border: 1px solid var(--stage-border, #37495d);
+  }
+  .directory-host:has(> .card-directory) > .chapter-cover {
+    flex: 1 0 auto;
+    height: auto;
+    border-radius: 1.5rem 1.5rem 0 0;
+    box-shadow: none;
+  }
+  .card-directory {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    padding: .4rem .75rem;
+  }
+  .card-directory a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .35rem .55rem;
+    color: #d5eafa;
+    font-size: .9375rem;
+    overflow-wrap: anywhere;
+  }
+  .card-directory a::after { content: '›'; margin-left: auto; color: #8da6bd; }
+  .card-directory a:focus-visible { outline: 2px solid var(--light); }
+}
