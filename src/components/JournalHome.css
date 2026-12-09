@@ -152,7 +152,7 @@
   .journal-place > svg { display: none; }
   .journal-print figcaption { gap: 2px; }
   .journal-print button { min-width: 35px; }
-  .journal-brush-tip { margin-top: 3px; }
+  .journal-brush-tip { margin-top: 2px; line-height: 1.25; }
   .journal-cards { gap: 4px; }
 }
 @media (max-height: 540px) and (orientation: landscape) {
@@ -172,4 +172,16 @@
   .journal-card-arrow { display: none; }
   .journal-card p, .journal-subtitle { font-size: 11px; }
   [data-journal-home] footer { padding-block: 2px; }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  [data-journal-home] > main { padding-block: 3px; }
+  .journal-hero { grid-template-columns: 1.4fr 1fr; gap: 10px; }
+  .journal-leaf { width: min(100%, 45svh); }
+  .journal-place { display: block; font-size: 10px; white-space: nowrap; }
+  .journal-place svg, .journal-print button svg { display: none; }
+  .journal-print figcaption { gap: 1px; }
+  .journal-print button { min-width: 27px; }
+  .journal-brush-tip { line-height: 1.25; }
+  .journal-card { padding: 4px 7px; }
+  .journal-chapters h2 { line-height: 1.2; }
 }

@@ -12,7 +12,7 @@ export function Hero() {
       </div>
       <div className="journal-leaf">
         <JournalPortrait />
-        <p className="journal-brush-tip">在照片上轻擦，让伦敦的颜色浮现。</p>
+        <p className="journal-brush-tip">轻擦草图，找回伦敦的颜色。</p>
       </div>
     </section>
   );
