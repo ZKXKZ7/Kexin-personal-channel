@@ -15,7 +15,6 @@ export function HomeSections() {
           <p className="home-chapters-kicker uppercase tracking-[0.25em] text-slate-500">Explore my journal</p>
           <h2 id="chapters-title" className="font-semibold text-slate-100">从这里，认识我</h2>
         </div>
-        <p className="text-sm text-slate-400">三个篇章，随意翻阅。</p>
       </div>
       <div className="home-chapter-grid grid">
         {sections.map(({ href, number, title, subtitle, description, detail, icon: Icon, color, background }) => (
