@@ -188,7 +188,7 @@
 .depth-site:has([data-chapter-index]) { min-height: 100svh; }
 [data-chapter-index] > header > div:first-child { padding-block: clamp(3px, 1svh, 12px); }
 [data-chapter-index] #mobile-nav { position: absolute; inset-inline: 0; top: 100%; }
-[data-chapter-index] main { min-height: 0; width: min(100%, 1160px); margin-inline: auto; align-self: center; }
+[data-chapter-index] main { min-height: 0; width: min(100%, 1600px); margin-inline: auto; align-self: stretch; display: grid; grid-template-rows: auto 1fr; }
 [data-chapter-index] main > div:first-child { max-width: none; padding: 4px clamp(12px, 3vw, 32px); }
 [data-chapter-index] main > section:not(#portfolio), [data-chapter-index] #portfolio > div { padding: clamp(3px, 1svh, 14px) clamp(12px, 3vw, 32px); }
 [data-chapter-index] footer { padding-block: 5px; font-size: 12px; line-height: 1.3; }
@@ -233,4 +233,39 @@
   [data-chapter-index] a[href^="#/thoughts/"] > div:first-child .relief-emblem { width: 21px; }
   [data-chapter-index] a[href^="#/thoughts/"] > :is(p, span) { grid-column: 1 / -1; }
   [data-chapter-index] a[href^="#/thoughts/"] h2 { font-size: 17px; }
+}
+
+/* Let the overview panels share the space between navigation and footer. */
+[data-chapter-index] main > section { width: 100%; max-width: none; min-width: 0; }
+[data-chapter-index] #portfolio { display: grid; }
+[data-chapter-index] main > section:not(#portfolio), [data-chapter-index] #portfolio > div {
+  display: grid;
+  width: 100%;
+  max-width: none;
+  grid-template-rows: auto 1fr;
+}
+[data-chapter-index] section ul.grid { grid-auto-rows: 1fr; }
+[data-chapter-index] .chapter-cover > .relief-inset { flex-grow: 0; }
+[data-chapter-index] .chapter-cover { justify-content: space-between; }
+@media (min-width: 701px) and (min-height: 690px) {
+  [data-chapter-index] .grid:has(> li > .chapter-cover) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-chapter-index] .chapter-cover { padding: clamp(12px, 2.3svh, 28px) clamp(18px, 2.3vw, 36px); }
+  [data-chapter-index] ul.grid .chapter-cover {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr auto;
+    align-content: start;
+    align-items: center;
+    gap: 6px 16px;
+  }
+  [data-chapter-index] ul.grid .chapter-cover > div:first-child { grid-area: 1 / 2; gap: 8px; }
+  [data-chapter-index] ul.grid .chapter-cover > div:nth-child(2) { grid-area: 1 / 1; }
+  [data-chapter-index] ul.grid .chapter-cover > .relief-inset { grid-column: 1 / -1; margin: 0; }
+  [data-chapter-index] ul.grid .chapter-cover > span { grid-column: 1 / -1; }
+  [data-chapter-index] #portfolio .chapter-cover > .relative { justify-content: space-evenly; }
+}
+@media (max-width: 700px) and (orientation: portrait) and (min-height: 690px) {
+  [data-chapter-index] #portfolio .grid:has(> a) { grid-template-columns: 1fr; }
+  [data-chapter-index] .chapter-cover { padding: clamp(10px, 1.7svh, 17px); gap: 6px; }
+  [data-chapter-index] .depth-stage { min-height: 12svh; }
 }
