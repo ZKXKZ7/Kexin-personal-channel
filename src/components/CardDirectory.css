@@ -2,7 +2,7 @@
 .home-chapter-grid .directory-host > .chapter-cover { height: 100%; }
 .card-directory { display: none; }
 
-.card-directory:is([data-section="#/background"], [data-section="#/thoughts"]) a span {
+.card-directory:is([data-section="#/background"], [data-section="#/thoughts"], [data-section="#/life-log"]) a span {
   font-family: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
   font-weight: 500;
   letter-spacing: .07em;
