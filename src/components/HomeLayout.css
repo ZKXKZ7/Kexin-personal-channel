@@ -270,6 +270,6 @@
   [data-home-screen] .home-photo { width: min(36vw, 46svh, 400px); }
 }
 @media (min-width: 701px) and (min-height: 651px) {
-  [data-home-screen] > main > section:first-child { position: relative; top: clamp(10px, 2svh, 20px); }
+  [data-home-screen] > main > section:first-child { align-content: end; position: relative; top: clamp(18px, 3svh, 30px); }
   [data-home-screen] > main { padding-bottom: clamp(12px, 3svh, 32px); }
 }
