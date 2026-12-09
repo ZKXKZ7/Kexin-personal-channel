@@ -7,7 +7,7 @@
     position: absolute;
     z-index: 3;
     inset: 6% 3% 6% auto;
-    width: 40%;
+    width: 44%;
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -16,17 +16,17 @@
     scrollbar-width: thin;
     opacity: 0;
     visibility: hidden;
-    color: #e7f2fa;
+    color: #f4f9ff;
     text-align: center;
-    font-size: clamp(13px, 1.1vw, 16px);
+    font-size: clamp(15px, 1.4vw, 20px);
     font-weight: 600;
     line-height: 1.25;
     transition: opacity 180ms ease, visibility 0s 180ms;
   }
-  .home-chapter-grid .card-directory { inset-block: 5% 49%; }
+
   .card-directory a {
     flex: none;
-    padding: clamp(2px, .42svh, 5px) 0;
+    padding: clamp(3px, .65svh, 7px) 0;
     transform: translateY(5px);
     transition: transform 320ms cubic-bezier(.2,.7,.2,1), color 160ms;
   }
@@ -36,16 +36,16 @@
     transition: background-size 200ms ease-out;
   }
   .directory-host:is(:hover, :focus-within) > .card-directory {
-    opacity: 1; visibility: visible; transition-delay: 0s;
+    opacity: 1; visibility: visible; transition: opacity 250ms ease 85ms, visibility 0s;
   }
   .directory-host:is(:hover, :focus-within) > .card-directory a { transform: none; }
   .card-directory a:is(:hover,:focus-visible) span { background-size: 100% 1px; color: white; }
-  .directory-host .home-card-top > .relief-inset,
-  [data-chapter-index] .directory-host:has(.card-directory) .chapter-cover > div:first-child { transition: opacity 160ms; }
-  .directory-host:is(:hover,:focus-within) .home-card-top > .relief-inset,
-  [data-chapter-index] .directory-host:has(.card-directory):is(:hover,:focus-within) .chapter-cover > div:first-child { opacity: 0; }
-  [data-chapter-index] .directory-host:has(.card-directory) .chapter-cover > .relief-inset { transition: width 240ms ease; width: 100%; }
-  [data-chapter-index] .directory-host:has(.card-directory):is(:hover,:focus-within) .chapter-cover > .relief-inset { width: 56%; }
+  .directory-host:has(> .card-directory) > .chapter-cover > * {
+    transition: opacity 220ms ease;
+  }
+  .directory-host:has(> .card-directory):is(:hover, :focus-within) > .chapter-cover > * {
+    opacity: .12;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .directory-host *, .directory-host *::after { transition-duration: 0s !important; }
