@@ -180,3 +180,46 @@
 @media (max-height: 480px) and (orientation: landscape) {
   [data-home-screen] { --home-inset: 10px; }
 }
+
+/* Home navigation and the three chapter overview screens. */
+[data-home-screen] > header { border-bottom-width: 0; box-shadow: none; }
+[data-home-screen] > header::after { content: none; }
+[data-chapter-index] { display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; }
+.depth-site:has([data-chapter-index]) { min-height: 100svh; }
+[data-chapter-index] > header > div:first-child { padding-block: clamp(3px, 1svh, 12px); }
+[data-chapter-index] #mobile-nav { position: absolute; inset-inline: 0; top: 100%; }
+[data-chapter-index] main { min-height: 0; width: min(100%, 1160px); margin-inline: auto; align-self: center; }
+[data-chapter-index] main > div:first-child { max-width: none; padding: 4px clamp(12px, 3vw, 32px); }
+[data-chapter-index] main > section:not(#portfolio), [data-chapter-index] #portfolio > div { padding: clamp(3px, 1svh, 14px) clamp(12px, 3vw, 32px); }
+[data-chapter-index] footer { padding-block: 5px; font-size: 12px; line-height: 1.3; }
+[data-chapter-index] .depth-stage { min-height: clamp(70px, 17svh, 175px); padding-block: clamp(7px, 2svh, 20px); margin-bottom: clamp(7px, 2svh, 20px); }
+[data-chapter-index] .depth-stage > :not(.depth-scene) { margin-top: 0; }
+[data-chapter-index] .depth-title { font-size: clamp(26px, 6svh, 61px); }
+[data-chapter-index] .grid:has(> li > .chapter-cover), [data-chapter-index] #portfolio .grid:has(> a) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(6px, 1.7svh, 20px); }
+[data-chapter-index] .chapter-cover { min-height: 0; padding: clamp(9px, 2.3svh, 25px); gap: clamp(4px, 1svh, 12px); }
+[data-chapter-index] .chapter-cover .relief-emblem { width: clamp(26px, 5svh, 48px); height: auto; aspect-ratio: 1; margin-bottom: 0; }
+[data-chapter-index] .relief-emblem svg { width: 60%; height: 60%; }
+[data-chapter-index] .chapter-cover h2 { font-size: clamp(17px, 3.8svh, 36px); line-height: 1.1; margin-top: 0; }
+[data-chapter-index] .chapter-cover .relief-inset { padding: clamp(4px, 1svh, 12px); }
+[data-chapter-index] #portfolio .chapter-cover > .relative { min-height: 0; gap: clamp(7px, 2svh, 24px); }
+@media (min-width: 900px), (orientation: landscape) and (max-height: 630px) {
+  [data-chapter-index] .grid:has(> li > .chapter-cover) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width: 700px), (max-height: 500px) {
+  [data-chapter-index] .depth-stage { min-height: 0; padding: 7px 13px; margin-bottom: 7px; }
+  [data-chapter-index] .depth-stage p { font-size: 12px; line-height: 1.3; }
+  [data-chapter-index] .depth-title { font-size: 28px; }
+  [data-chapter-index] .chapter-cover { padding: 8px; gap: 4px; }
+  [data-chapter-index] .chapter-cover .relief-inset { font-size: 12px; line-height: 1.35; }
+  [data-chapter-index] .chapter-cover .relief-emblem { width: 24px; }
+  [data-chapter-index] .chapter-cover h2 { font-size: 20px; }
+  [data-chapter-index] .chapter-cover > span { font-size: 11px; }
+  [data-chapter-index] #portfolio ul { gap: 3px; }
+}
+@media (max-height: 400px) and (orientation: landscape) {
+  [data-chapter-index] main > div:first-child, [data-chapter-index] main > section:not(#portfolio), [data-chapter-index] #portfolio > div { padding-block: 1px; }
+  [data-chapter-index] .depth-stage { display: flex; align-items: center; gap: 8px; padding-block: 4px; }
+  [data-chapter-index] .depth-title { font-size: 23px; }
+  [data-chapter-index] .chapter-cover { padding: 5px; gap: 2px; }
+  [data-chapter-index] footer { padding-block: 1px; }
+}
