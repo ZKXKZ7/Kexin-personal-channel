@@ -13,7 +13,7 @@ function subscribeToRoute(update: () => void) {
 }
 
 const readSection = () => window.location.hash.split('/')[1] ?? '';
-const navLink = 'relative rounded-full px-4 py-2 text-sm font-medium text-slate-300 hover:bg-white/[.07] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-200 aria-[current=location]:after:absolute aria-[current=location]:after:inset-x-4 aria-[current=location]:after:bottom-1 aria-[current=location]:after:h-px aria-[current=location]:after:bg-sky-200/70 aria-[current=location]:text-[var(--light)] motion-safe:transition-colors';
+const navLink = 'relative inline-flex min-h-10 items-center justify-center rounded-full border border-sky-200/20 bg-gradient-to-b from-sky-100/[.07] to-slate-950/15 px-5 py-2 text-sm font-medium text-slate-200 shadow-[inset_0_1px_0_#ffffff0d] hover:border-sky-200/55 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-200 aria-[current=location]:border-sky-200/60 aria-[current=location]:text-sky-200 aria-expanded:border-sky-200/60 motion-safe:transition-colors';
 
 const contactDetails = [
   { label: '电话', value: '+86 13576000541' },
@@ -56,7 +56,7 @@ function ContactMenu() {
   return (
     <div ref={root} className="relative">
       <button ref={trigger} type="button" aria-expanded={expanded}
-        className={navLink + ' inline-flex items-center gap-1.5'}
+        className={navLink + ' w-full gap-1.5'}
         onClick={() => { setExpanded(!expanded); setStatus(''); }}>
         Contact <ChevronDown size={14} className={expanded ? 'rotate-180' : ''} aria-hidden />
       </button>
@@ -84,7 +84,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40">
-      <div className="mx-auto flex max-w-5xl items-center justify-end gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-5xl items-center justify-center gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <nav className="hidden items-center gap-2 md:flex" aria-label="主导航">
           {links.map((item) => (
             <a
@@ -113,7 +113,7 @@ export function Header() {
 
       <div
         id="mobile-nav"
-        className={`absolute right-4 top-full w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/10 bg-slate-950/95 shadow-xl md:hidden ${open ? 'block' : 'hidden'}`}
+        className={`absolute inset-x-0 top-full mx-auto w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/10 bg-slate-950/95 shadow-xl md:hidden ${open ? 'block' : 'hidden'}`}
       >
         <nav className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-3 sm:px-6" aria-label="移动端导航">
           {links.map((item) => (
