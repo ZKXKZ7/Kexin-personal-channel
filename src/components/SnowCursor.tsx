@@ -203,11 +203,11 @@ export function SnowCursor() {
         const side = (Math.random() - 0.5) * (14 + speed * 10);
         wisps.push({ x: x - ny * side, y: y + nx * side,
           vx: nx * speed * 16 - ny * side, vy: ny * speed * 16 + nx * side,
-          age: 0, life: 1.2 + Math.random() * 0.6,
+          age: 0, life: pointerMoved ? 0.28 + Math.random() * 0.14 : 1.2 + Math.random() * 0.6,
           radius: 28 + speed * 12 + Math.random() * 14, phase: Math.random() * Math.PI * 2 });
         crystals.push({ x, y, vx: nx * speed * 18 - ny * side * 2,
           vy: ny * speed * 18 + nx * side * 2, age: 0,
-          life: 1.05 + Math.random() * 0.65,
+          life: pointerMoved ? 0.32 + Math.random() * 0.18 : 1.05 + Math.random() * 0.65,
           size: Math.random() < 0.28 ? 3.2 + Math.random() * 2.2 : 0.6 + Math.random(),
           angle: Math.random() * Math.PI, spin: (Math.random() - 0.5) * 1.4,
           crystal: false });
