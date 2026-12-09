@@ -53,6 +53,7 @@ export function Snowfall() {
           width: f.size,
           height: f.size,
           opacity: f.opacity,
+          clipPath: 'polygon(50% 0, 59% 31%, 91% 21%, 72% 50%, 91% 79%, 59% 69%, 50% 100%, 41% 69%, 9% 79%, 28% 50%, 9% 21%, 41% 31%)',
           ['--sf-dur' as string]: `${f.durationSec}s`,
           ['--sf-delay' as string]: `${f.delaySec}s`,
         };
