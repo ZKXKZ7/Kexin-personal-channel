@@ -70,7 +70,7 @@ function ContactMenu() {
               className="shrink-0 rounded-lg p-2 text-sky-200 hover:bg-white/10"><Copy size={16} /></button>
           </div>
         ))}
-        <p role="status" className="text-xs text-sky-200">{status}</p>
+        <p role="status" className={status === '请选中文字复制' ? 'text-xs text-sky-200' : 'sr-only'}>{status}</p>
       </div>}
     </div>
   );
