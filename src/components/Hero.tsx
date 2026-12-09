@@ -10,7 +10,7 @@ const journalTags = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-white/10">
+    <section className="relative overflow-hidden">
       <div className="home-hero-inner relative mx-auto max-w-5xl">
         <div className="home-intro">
           <h1 className="home-title text-balance font-bold leading-[1.1] tracking-[-0.065em] text-slate-50 [filter:drop-shadow(0_1px_0_#91aec8)_drop-shadow(0_2px_0_#577995)_drop-shadow(0_3px_0_#263f59)_drop-shadow(0_7px_12px_#020617)]">
