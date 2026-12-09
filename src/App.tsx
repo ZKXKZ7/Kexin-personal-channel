@@ -96,7 +96,7 @@ export default function App() {
               </section>
             </div>
           ) : <>
-            {isHome && <><Hero /><HomeSections /></>}
+            {isHome && <><HomeSections /><Hero /></>}
             {!isHome && <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-6 lg:px-8"><a href="#/" className="inline-flex items-center gap-2 text-sm text-sky-300 hover:text-white"><ArrowLeft className="h-4 w-4" aria-hidden />返回首页</a></div>}
             {(section === 'portfolio') && <Portfolio />}
             {(section === 'life-log') && <LifeLog />}
