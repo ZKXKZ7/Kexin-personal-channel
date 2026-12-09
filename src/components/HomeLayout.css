@@ -148,3 +148,36 @@
   .home-card-top { margin-bottom: 0; }
   .home-chapter-grid .chapter-cover { padding-block: 4px; }
 }
+
+/* Navigation, introduction and chapter index use one pair of page margins. */
+[data-home-screen] {
+  --home-frame: 1160px;
+  --home-inset: clamp(16px, 3vw, 32px);
+}
+[data-home-screen] > header > div:first-child,
+[data-home-screen] .home-hero-inner,
+[data-home-screen] .home-chapters {
+  width: 100%;
+  max-width: var(--home-frame);
+  margin-inline: auto;
+  padding-inline: var(--home-inset);
+}
+@media (min-width: 701px) and (min-height: 651px) {
+  [data-home-screen] > main {
+    grid-template-rows: minmax(auto, 1fr) auto;
+    align-content: stretch;
+  }
+  [data-home-screen] > main > section:first-child {
+    display: grid;
+    align-content: center;
+  }
+  [data-home-screen] .home-chapters {
+    padding-block: clamp(12px, 2.6svh, 28px) clamp(10px, 2svh, 22px);
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  [data-home-screen] { --home-frame: 520px; --home-inset: 14px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  [data-home-screen] { --home-inset: 10px; }
+}
