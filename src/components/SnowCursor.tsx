@@ -10,6 +10,11 @@ type Wisp = {
   age: number; life: number; radius: number; phase: number;
 };
 
+const waveRadius = 204;
+const waveSpeed = 240;
+const waveDuration = 1.18;
+const waveLifetime = waveRadius / waveSpeed + waveDuration;
+
 /** A pointer and wheel-driven frost wake; no React renders in the animation loop. */
 export function SnowCursor() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -75,7 +80,7 @@ export function SnowCursor() {
       scrollVelocity *= Math.exp(-7 * dt);
       ctx.clearRect(0, 0, width, height);
       ctx.globalCompositeOperation = 'source-over';
-      ripples = ripples.filter(ripple => ripple.age < 1.1);
+      ripples = ripples.filter(ripple => ripple.age < waveLifetime);
       for (const ripple of ripples) ripple.age += dt;
       if (ripples.length) {
         // Measure first, then transform the real background flakes in one batch.
@@ -94,16 +99,16 @@ export function SnowCursor() {
             const dx = position.x - ripple.x, dy = position.y - ripple.y;
             const distance = Math.hypot(dx, dy);
             // Each flake responds only after the wavefront reaches it.
-            const phase = (ripple.age - distance / 320) / 0.56;
-            if (phase <= 0 || phase >= 1 || distance >= 168) continue;
+            const phase = (ripple.age - distance / waveSpeed) / waveDuration;
+            if (phase <= 0 || phase >= 1 || distance >= waveRadius) continue;
             const pulse = Math.sin(Math.PI * phase) ** 2;
-            const offset = 18 * pulse * (1 - distance / 168) ** 2 / Math.max(distance, 8);
+            const offset = 36 * pulse * (1 - distance / waveRadius) ** 1.5 / Math.max(distance, 8);
             x += dx * offset;
             y += dy * offset;
           }
           const magnitude = Math.hypot(x, y);
           if (magnitude < 0.01) continue;
-          const damping = 1 / (1 + magnitude / 24);
+          const damping = 1 / (1 + magnitude / 44);
           x *= damping;
           y *= damping;
           flake.style.translate = `${x}px ${y}px`;
