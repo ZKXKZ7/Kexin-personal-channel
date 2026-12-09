@@ -22,7 +22,7 @@ export function Portfolio() {
         <header className="depth-stage mb-12 space-y-3">
           <DepthScene />
           <p className="depth-kicker text-sm font-semibold">工作学习</p>
-          <h1 className="depth-title font-bold">Portfolio</h1>
+          <h1 className="depth-title font-bold">Background</h1>
           <p className="max-w-prose text-base leading-relaxed text-slate-300">
             从北邮的学业、科研与校园实践，到实习中的职业探索。
           </p>
