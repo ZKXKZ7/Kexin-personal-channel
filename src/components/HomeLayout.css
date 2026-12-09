@@ -188,3 +188,48 @@
   [data-chapter-index] .chapter-cover h2 { font-size: 1.5rem; }
   [data-chapter-index] .chapter-cover .relief-inset { padding: .65rem; line-height: 1.55; }
 }
+
+.home-directory-toggle { display: none; }
+@media (max-width: 700px) {
+  [data-home-screen] .home-hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+    padding-block: .75rem;
+    row-gap: .75rem;
+  }
+  .home-photo-caption { margin-top: .3rem; }
+  .home-tags { gap: .35rem; }
+  .home-tags li > div { padding: .2rem .5rem; }
+  .home-chapters-heading { margin-bottom: .6rem; }
+  .home-chapter-grid { gap: .6rem; }
+  .home-chapter-grid .directory-host {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    border-radius: 1rem;
+  }
+  .home-chapter-grid .directory-host > .chapter-cover {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: .1rem .7rem;
+    padding: .55rem .75rem;
+    border-radius: 1rem;
+  }
+  .home-card-top { grid-row: span 2; margin: 0; }
+  .home-card-top .relief-emblem { width: 2rem; }
+  .home-card-top .relief-inset, .home-card-description, .home-card-foot { display: none; }
+  .home-card-subtitle { margin: 0; }
+  .home-chapter-grid h3 { font-size: 1.35rem; }
+  .home-directory-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    min-height: 44px;
+    padding: .5rem .8rem;
+    color: #c3ddf1;
+    font-size: .875rem;
+  }
+  .home-directory-toggle[aria-expanded=true] span { transform: rotate(180deg); }
+  .home-chapter-grid .card-directory { display: none; grid-column: 1 / -1; }
+  .home-chapter-grid [data-open] > .card-directory { display: grid; }
+}

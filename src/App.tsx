@@ -23,8 +23,12 @@ const desktopMotion = window.matchMedia(
 );
 
 function subscribeToMotion(update: () => void) {
-  desktopMotion.addEventListener('change', update);
-  return () => desktopMotion.removeEventListener('change', update);
+  if (desktopMotion.addEventListener) {
+    desktopMotion.addEventListener('change', update);
+    return () => desktopMotion.removeEventListener('change', update);
+  }
+  desktopMotion.addListener(update);
+  return () => desktopMotion.removeListener(update);
 }
 
 function AmbientEffects() {
@@ -79,7 +83,7 @@ export default function App() {
     const history = window.history;
     const previousRestoration = history.scrollRestoration;
     history.scrollRestoration = 'manual';
-    const entry = history.state?.journalEntry ?? crypto.randomUUID();
+    const entry = history.state?.journalEntry ?? crypto.randomUUID?.() ?? (Date.now().toString(36) + Math.random().toString(36).slice(2));
     history.replaceState({ ...history.state, journalEntry: entry }, '');
     const positions = scrollPositions.current;
     const remember = () => {

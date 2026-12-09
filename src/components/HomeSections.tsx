@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { CardDirectory } from './CardDirectory';
 import { ArrowRight, Layers, Compass, PenLine } from 'lucide-react';
 
@@ -8,6 +9,7 @@ const sections = [
 ];
 
 export function HomeSections() {
+  const [expanded, setExpanded] = useState<string | null>(null);
   return (
     <section aria-labelledby="chapters-title" className="home-chapters mx-auto w-full max-w-7xl">
       <div className="home-chapters-heading flex items-end justify-between gap-2">
@@ -18,7 +20,7 @@ export function HomeSections() {
       </div>
       <div className="home-chapter-grid grid">
         {sections.map(({ href, number, title, subtitle, description, detail, icon: Icon, color, background }) => (
-          <div key={href} className="directory-host">
+          <div key={href} className="directory-host" data-open={expanded === href || undefined}>
           <a href={href} className={`chapter-cover relief-card group relative flex flex-col rounded-3xl border border-white/20 bg-gradient-to-br ${background} to-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300`}>
             <div className="home-card-top items-center justify-between">
               <span className={`relief-emblem grid place-items-center ${color}`}><Icon className="home-card-icon" strokeWidth={1.4} aria-hidden /></span>
@@ -34,7 +36,10 @@ export function HomeSections() {
               </span>
             </div>
           </a>
-          <CardDirectory parent={href} title={title} />
+          <button type="button" className="home-directory-toggle" aria-label={title + '子目录'}
+            aria-expanded={expanded === href} aria-controls={'home-links-' + number}
+            onClick={() => setExpanded(expanded === href ? null : href)}>目录 <span aria-hidden="true">⌄</span></button>
+          <CardDirectory id={'home-links-' + number} parent={href} title={title} />
           </div>
         ))}
       </div>
