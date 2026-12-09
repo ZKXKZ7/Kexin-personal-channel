@@ -8,27 +8,27 @@ const sections = [
 
 export function HomeSections() {
   return (
-    <section aria-labelledby="chapters-title" className="mx-auto max-w-7xl px-5 py-14 sm:px-6 sm:py-20 lg:px-8">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+    <section aria-labelledby="chapters-title" className="home-chapters mx-auto w-full max-w-7xl">
+      <div className="home-chapters-heading flex items-end justify-between gap-2">
         <div>
-          <p className="mb-3 text-xs uppercase tracking-[0.25em] text-slate-500">Explore my journal</p>
-          <h2 id="chapters-title" className="text-2xl font-semibold text-slate-100 sm:text-3xl">从这里，认识我</h2>
+          <p className="home-chapters-kicker text-xs uppercase tracking-[0.25em] text-slate-500">Explore my journal</p>
+          <h2 id="chapters-title" className="font-semibold text-slate-100">从这里，认识我</h2>
         </div>
         <p className="text-sm text-slate-400">三个篇章，随意翻阅。</p>
       </div>
-      <div className="grid gap-7 md:grid-cols-3 lg:gap-9">
+      <div className="home-chapter-grid grid">
         {sections.map(({ href, number, title, subtitle, description, detail, icon: Icon, color, background }) => (
-          <a key={href} href={href} className={`chapter-cover relief-card group relative flex min-h-[320px] flex-col rounded-3xl border border-white/20 bg-gradient-to-br ${background} to-slate-950 p-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300 lg:min-h-[420px] lg:p-10`}>
-            <div className="mb-12 flex items-center justify-between">
-              <span className={`relief-emblem grid h-14 w-14 place-items-center ${color}`}><Icon className="h-8 w-8" strokeWidth={1.4} aria-hidden /></span>
+          <a key={href} href={href} className={`chapter-cover relief-card group relative flex flex-col rounded-3xl border border-white/20 bg-gradient-to-br ${background} to-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300`}>
+            <div className="home-card-top flex items-center justify-between">
+              <span className={`relief-emblem grid place-items-center ${color}`}><Icon className="home-card-icon" strokeWidth={1.4} aria-hidden /></span>
               <span className="relief-inset px-3 py-1 font-mono text-xs tracking-widest text-slate-300">/{number}</span>
             </div>
-            <p className={`mb-2 text-xs tracking-widest ${color}`}>{subtitle}</p>
-            <h3 className="text-3xl font-semibold tracking-tight lg:text-5xl text-slate-50">{title}</h3>
-            <p className="relief-inset mb-6 mt-4 p-3 text-sm leading-7 text-slate-300 lg:text-base">{description}</p>
-            <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-5">
-              <span className="text-xs leading-5 text-slate-400">{detail}</span>
-              <span className={`relief-emblem flex shrink-0 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold transition group-hover:bg-white/20 group-active:bg-white/30 ${color}`}>
+            <p className={`home-card-subtitle text-xs tracking-widest ${color}`}>{subtitle}</p>
+            <h3 className="font-semibold tracking-tight text-slate-50">{title}</h3>
+            <p className="home-card-description relief-inset text-slate-300">{description}</p>
+            <div className="home-card-foot mt-auto flex items-center justify-between gap-2 border-t border-white/10">
+              <span className="text-xs text-slate-400">{detail}</span>
+              <span className={`relief-emblem flex shrink-0 items-center gap-2 rounded-full border border-white/20 bg-white/10 text-xs font-semibold transition group-hover:bg-white/20 group-active:bg-white/30 ${color}`}>
                 进入 <ArrowRight className="h-4 w-4 transition motion-safe:group-hover:translate-x-1" aria-hidden />
               </span>
             </div>
