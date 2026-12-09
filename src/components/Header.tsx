@@ -13,7 +13,7 @@ function subscribeToRoute(update: () => void) {
 }
 
 const readSection = () => window.location.hash.split('/')[1] ?? '';
-const navLink = 'relative inline-flex min-h-10 items-center justify-center rounded-full border border-sky-200/20 bg-gradient-to-b from-sky-100/[.07] to-slate-950/15 px-5 py-2 text-sm font-medium text-slate-200 shadow-[inset_0_1px_0_#ffffff0d] hover:border-sky-200/55 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-200 aria-[current=location]:border-sky-200/60 aria-[current=location]:text-sky-200 aria-expanded:border-sky-200/60 motion-safe:transition-colors';
+const navLink = 'relative inline-flex min-h-10 items-center justify-center rounded-full border border-sky-200/20 bg-gradient-to-b from-sky-100/[.07] to-slate-950/15 px-5 py-2 text-sm font-medium text-slate-200 shadow-[inset_0_1px_0_#ffffff20,0_2px_0_#24394d,0_3px_6px_#02061755] hover:shadow-[inset_0_1px_0_#ffffff30,0_3px_0_#29435b,0_7px_12px_#02061766] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 hover:border-sky-200/55 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-200 aria-[current=location]:border-sky-200/60 aria-[current=location]:text-sky-200 aria-expanded:border-sky-200/60 motion-safe:transition-[transform,box-shadow,border-color,color] motion-safe:duration-200 motion-safe:ease-out';
 
 const contactDetails = [
   { label: '电话', value: '+86 13576000541' },
