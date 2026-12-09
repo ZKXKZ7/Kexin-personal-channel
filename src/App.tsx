@@ -1,5 +1,4 @@
-import { Sports } from './components/Sports';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { DepthScene } from './components/DepthScene';
 import { Header } from './components/Header';
@@ -16,6 +15,22 @@ import { GalleryFigure } from './components/GalleryFigure';
 import { CareerExperience } from './components/CareerExperience';
 import { BuptChapter } from './components/BuptChapter';
 import { lifeInterestTrips, travelTrips, portfolioModules, portfolioModuleToTrip } from './data/content';
+
+const Sports = lazy(() => import('./components/Sports').then(module => ({ default: module.Sports })));
+
+const desktopMotion = window.matchMedia(
+  '(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+);
+
+function subscribeToMotion(update: () => void) {
+  desktopMotion.addEventListener('change', update);
+  return () => desktopMotion.removeEventListener('change', update);
+}
+
+function AmbientEffects() {
+  const enabled = useSyncExternalStore(subscribeToMotion, () => desktopMotion.matches);
+  return enabled ? <><Snowfall /><SnowCursor /></> : null;
+}
 
 // Hash routes also work on static hosts and under a GitHub Pages repository path.
 const sectionTitles: Record<string, string> = { background: 'Background', 'life-log': 'Life Log', thoughts: 'Insights' };
@@ -69,12 +84,11 @@ export default function App() {
 
   return (
     <div className="depth-site relative" data-tone={tone}>
-      <Snowfall />
-      <SnowCursor />
+      <AmbientEffects />
       <div className="relative z-10 min-h-screen overflow-x-hidden" data-home-screen={isHome || undefined} data-chapter-index={["background", "thoughts", "life-log"].includes(route) || undefined}>
         <Header />
         <main ref={mainRef} tabIndex={-1} className="min-h-[calc(100svh-5rem)] outline-none">
-          {thought ? <ThoughtDetail topic={thought} /> : isLanguage ? <LifeLog language topic={languageTopic} /> : isTravelLog ? <TravelLog /> : section === 'life-log' && id === 'sports' ? <Sports route={route} /> : module?.id === 'bupt' ? <BuptChapter /> : isDetail && trip ? (
+          {thought ? <ThoughtDetail topic={thought} /> : isLanguage ? <LifeLog language topic={languageTopic} /> : isTravelLog ? <TravelLog /> : section === 'life-log' && id === 'sports' ? <Suspense fallback={<p role="status" className="p-6 text-slate-300">正在加载运动篇章…</p>}><Sports route={route} /></Suspense> : module?.id === 'bupt' ? <BuptChapter /> : isDetail && trip ? (
             <article className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-8 sm:py-12 lg:px-12">
               <a href={languageTopic ? '#/life-log/language' : isDestination ? '#/life-log/travel' : `#/${section}`} className="inline-flex items-center gap-2 rounded-lg py-2 text-sm text-sky-300 transition hover:text-white focus-visible:outline focus-visible:outline-sky-300">
                 <ArrowLeft className="h-4 w-4" />
