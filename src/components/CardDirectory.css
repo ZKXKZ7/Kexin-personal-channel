@@ -1,0 +1,33 @@
+.directory-host { position: relative; min-width: 0; }
+.home-chapter-grid .directory-host > .chapter-cover { height: 100%; }
+.card-directory { display: none; }
+
+@media (hover: hover) and (pointer: fine) and (min-width: 701px) {
+  .card-directory {
+    display: grid;
+    position: absolute;
+    z-index: 3;
+    top: 8%; right: 5%;
+    width: max-content; max-width: 43%; max-height: 84%;
+    overflow: auto;
+    padding: 5px 12px;
+    border-inline-start: 1px solid #aad8ea45;
+    border-radius: 0 9px 9px 0;
+    background: linear-gradient(100deg, #112134ef, #122035f5);
+    color: #d7e8f3;
+    font-size: 13px; line-height: 1.55;
+    opacity: 0; visibility: hidden;
+    transform: translateX(7px);
+    transition: opacity 200ms ease, transform 260ms ease-out, visibility 0s 260ms;
+  }
+  .directory-host:is(:hover, :focus-within) > .card-directory {
+    opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+  }
+  .card-directory a { display: block; padding: 1px 4px; text-decoration-color: transparent; }
+  .card-directory a:is(:hover,:focus-visible) { color: white; text-decoration: underline; text-underline-offset: 4px; }
+  .directory-host .home-card-top > .relief-inset { transition: opacity 160ms; }
+  .directory-host:is(:hover,:focus-within) .home-card-top > .relief-inset { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .directory-host .card-directory { transition: none; transform: none; }
+}

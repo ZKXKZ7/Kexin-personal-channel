@@ -1,3 +1,4 @@
+import { CardDirectory } from './CardDirectory';
 import { ArrowRight, Layers, Compass, PenLine } from 'lucide-react';
 
 const sections = [
@@ -18,7 +19,8 @@ export function HomeSections() {
       </div>
       <div className="home-chapter-grid grid">
         {sections.map(({ href, number, title, subtitle, description, detail, icon: Icon, color, background }) => (
-          <a key={href} href={href} className={`chapter-cover relief-card group relative flex flex-col rounded-3xl border border-white/20 bg-gradient-to-br ${background} to-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300`}>
+          <div key={href} className="directory-host">
+          <a href={href} className={`chapter-cover relief-card group relative flex flex-col rounded-3xl border border-white/20 bg-gradient-to-br ${background} to-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300`}>
             <div className="home-card-top items-center justify-between">
               <span className={`relief-emblem grid place-items-center ${color}`}><Icon className="home-card-icon" strokeWidth={1.4} aria-hidden /></span>
               <span className="relief-inset px-3 py-1 font-mono text-xs tracking-widest text-slate-300">/{number}</span>
@@ -33,6 +35,8 @@ export function HomeSections() {
               </span>
             </div>
           </a>
+          <CardDirectory parent={href} title={title} />
+          </div>
         ))}
       </div>
     </section>

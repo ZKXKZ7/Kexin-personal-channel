@@ -1,3 +1,4 @@
+import { CardDirectory } from './CardDirectory';
 import { ArrowLeft, ArrowUpRight, Activity, BookOpen, Languages, Headphones, Plane } from 'lucide-react';
 import { travelTrips } from '../data/content';
 import { DepthScene } from './DepthScene';
@@ -36,7 +37,7 @@ export function LifeLog({ language = false, topic }: { language?: boolean; topic
         {(language ? languageTopics : chapters).map(card => {
           const { id, english, title, icon: Icon, color } = card;
           return (
-          <li key={id}>
+          <li key={id} className="directory-host">
             <a href={`#/life-log/${id}`} className="chapter-cover relief-card flex h-full min-h-64 flex-col gap-5 rounded-3xl border p-6 sm:p-8">
               <div className="flex items-center justify-between">
                 <span className={`relief-emblem grid h-16 w-16 place-items-center ${color}`}><Icon size={30} aria-hidden="true" /></span>
@@ -46,6 +47,7 @@ export function LifeLog({ language = false, topic }: { language?: boolean; topic
               <h2 className="text-3xl font-semibold text-slate-50">{title}</h2></div>
               {'description' in card && <p className="relief-inset mt-auto p-3 text-sm text-slate-300">{String(card.description)}</p>}
             </a>
+            <CardDirectory parent={`#/life-log/${id}`} title={title} />
           </li>
         ); })}
       </ul>}
